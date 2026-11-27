@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>parking_platform_description</name>
+  <version>1.0.0</version>
+  <description>ROS and Gazebo model and control package for an autonomous parking platform.</description>
+
+  <maintainer email="manukrishnan1101@gmail.com">Manukrishnan</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+
+  <depend>rospy</depend>
+  <depend>geometry_msgs</depend>
+  <depend>nav_msgs</depend>
+  <depend>tf</depend>
+  <depend>urdf</depend>
+  <exec_depend>gazebo_ros</exec_depend>
+  <exec_depend>gazebo_plugins</exec_depend>
+  <exec_depend>robot_state_publisher</exec_depend>
+
+  <export/>
+</package>

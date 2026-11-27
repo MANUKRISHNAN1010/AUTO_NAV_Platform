@@ -1,0 +1,26 @@
+<launch>
+  <!-- Publish the robot model from the package's URDF file. -->
+  <param name="robot_description"
+         textfile="$(find parking_platform_description)/urdf/platform.urdf" />
+
+  <!-- Start Gazebo Classic with the project's parking-lot world. -->
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <arg name="world_name"
+         value="$(find parking_platform_description)/worlds/parking_lot.world" />
+    <arg name="paused" value="false" />
+    <arg name="use_sim_time" value="true" />
+    <arg name="gui" value="true" />
+  </include>
+
+  <!-- Spawn the platform at the approach position used by targeted_park.py. -->
+  <node name="spawn_urdf"
+        pkg="gazebo_ros"
+        type="spawn_model"
+        args="-param robot_description -urdf -model square_platform -x -4.0 -y 0.0 -z 0.2"
+        output="screen" />
+
+  <node name="robot_state_publisher"
+        pkg="robot_state_publisher"
+        type="robot_state_publisher"
+        output="screen" />
+</launch>

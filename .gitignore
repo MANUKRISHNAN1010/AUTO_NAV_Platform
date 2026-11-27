@@ -1,0 +1,21 @@
+# ROS / catkin build outputs
+build/
+devel/
+install/
+logs/
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# ROS bag files and generated data
+*.bag
+*.bag.active
